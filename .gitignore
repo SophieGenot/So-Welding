@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+venv/
+node_modules/
+package-lock.json
+
+site.db
+
+static/uploads/*
+
+!static/uploads/.gitkeep
+
+.vscode/
+.DS_Store

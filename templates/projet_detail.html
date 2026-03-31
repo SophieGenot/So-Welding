@@ -1,0 +1,42 @@
+{% extends "includes/_base.html" %}
+
+{% block content %}
+<div class="bg-gray-100 min-h-screen flex flex-col">
+
+    <div class="container mx-auto py-12 px-4 flex-grow">
+        <a href="/realisations" class="text-slate-600 hover:text-slate-900 flex items-center mb-8 transition">
+            <span class="mr-2">←</span> Retour aux réalisations
+        </a>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="md:flex">
+                <div class="md:w-1/2">
+                    <img src="{{ url_for('static', filename='uploads/' + projet.image_principale) }}" 
+                         alt="{{ projet.titre }}" 
+                         class="w-full h-full object-cover max-h-[500px]">
+                </div>
+                
+                <div class="md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                    <h1>{{ projet.titre }}</h1>
+                    <div class="w-20 h-1 bg-slate-800 mb-6"></div>
+                    <p class="text-gray-600 text-lg leading-relaxed italic">
+                        {{ projet.description }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        {% if images %}
+        <h2>Plus de vues du projet</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for img in images %}
+            <div class="rounded-xl overflow-hidden shadow-lg h-64">
+                <img src="{{ url_for('static', filename='uploads/' + img) }}" 
+                     class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

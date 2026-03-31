@@ -1,0 +1,24 @@
+{% extends "includes/_base.html" %}
+
+{% block content %}
+
+<div class="bg-slate-100 p-8">
+    <h1>Tableau de Bord, bienvenue Solenn</h1>
+    <h2 class="messages-title">
+    Messages clients
+    {% if nb_non_lus > 0 %}
+        <span class="ml-3 bg-[#8B0000] text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse shadow-sm">
+            {{ nb_non_lus }} NOUVEAU{{ 'X' if nb_non_lus > 1 else '' }}
+        </span>
+    {% endif %}
+</h2>
+{% include "includes/_messages_list.html" %}
+
+  <div class="max-w-4xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <a href="{{ url_for('main.index') }}" class="text-slate-500 hover:underline">← Retour au site</a>
+        </div>
+        
+{% include "includes/_gestion_contenu.html" %}
+</div>        
+{% endblock %}

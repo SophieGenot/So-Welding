@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So Welding | Soudure Artisanale & Créations Sur Mesure</title>
+    <meta name="description" content="So Welding : artisanat et soudure de précision. Mobilier industriel et réparations sur mesure. Découvrez le savoir-faire de Solenn à votre service.">
+    <meta name="author" content="So Welding">
+    <meta property="og:title" content="So Welding - Artisan Soudeur">
+    <meta property="og:description" content="Créations métalliques et soudure sur mesure.">
+    <meta property="og:url" content="https://www.so-welding.fr"> <meta property="og:image" content="{{ url_for('static', filename='img/masque-de-soudure.webp', _external=True) }}">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/webp" href="/static/img/masque-de-soudure.webp">
+</head>
+
+<body class="bg-slate-100 flex flex-col min-h-screen">
+
+    <header class="relative py-4">
+        <div class="absolute inset-0 z-0 header-soudure-bg"></div>
+        <div class="absolute inset-0 z-10 bg-black/50"></div> <div class="container mx-auto px-4 flex items-center justify-between relative z-20">
+            <a href="{{ url_for('main.index') }}">
+                <img src="{{ url_for('static', filename='img/SoWelding (2).png') }}" alt="Logo" class="h-16 w-auto">
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8 text-lg">
+                <a href="{{ url_for('main.index') }}" 
+                   class="text-white font-medium hover:text-sw-gold transition-colors duration-300 relative group">
+                    Services
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sw-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                
+                <a href="{{ url_for('main.realisations_page') }}" 
+                   class="text-white font-medium hover:text-sw-gold transition-colors duration-300 relative group">
+                    Réalisations
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sw-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                
+                <a href="{{ url_for('main.contact') }}" class="btn-gold px-6 py-2 rounded-lg font-bold">
+                    Contact
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+    <div class="max-w-2xl mx-auto px-4 mt-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="p-4 mb-4 rounded-xl border flex items-center shadow-sm 
+            {% if category == 'error' %} bg-red-50 border-red-200 text-red-700 
+            {% else %} bg-green-50 border-green-200 text-green-700 {% endif %}">
+            
+            <span class="mr-3">{% if category == 'error' %}⚠️{% else %}✅{% endif %}</span>
+            <span class="font-medium">{{ message }}</span>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+  <footer class="bg-sw-dark text-sw-light py-10">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col items-center justify-center space-y-4">
+            
+            <div class="mb-2">
+                <img src="{{ url_for('static', filename='img/SoWelding (2).png') }}" alt="Logo"
+                     class="w-12 h-auto opacity-80 hover:opacity-100 transition-opacity">
+            </div>
+
+            <div class="text-2xl font-bold gold uppercase">
+                So Welding
+            </div>
+
+            <div class="w-16 h-1 bg-sw-copper rounded-full"></div>
+
+            <div class="text-center">
+                <p class="font-medium text-white">
+                    <a href="{{ url_for('admin.admin') }}" class="cursor-default hover:text-white">&copy;</a> 
+                    2026 So Welding — Tous droits réservés
+                </p>
+                
+              <p class="text-white text-xs mt-1 opacity-50">
+                Dernière mise à jour : {{ derniere_maj }}
+              </p>
+            </div>
+
+            <div class="flex space-x-6 pt-4 text-xs uppercase tracking-tighter text-white">
+                <a href="#" class="hover:text-sw-gold transition-colors">Mentions Légales</a>
+                <a href="{{ url_for('main.contact') }}" class="hover:text-sw-gold transition-colors">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

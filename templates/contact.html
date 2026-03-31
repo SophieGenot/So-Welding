@@ -1,0 +1,104 @@
+{% extends "includes/_base.html" %}
+
+{% block content %}
+<div class="bg-slate-100 p-8">
+
+<div class="py-16 bg-slate-50 min-h-screen">
+    <div class="max-w-2xl mx-auto px-4">
+        <h1>Contactez So Welding</h1>
+        <p class="text-center text-slate-600 mb-8">Un projet de soudure ou une question technique ? Parlons-en.</p>
+        
+        <form action="{{ url_for('main.submit_message') }}" method="POST" enctype="multipart/form-data" class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200 space-y-6">
+            
+            <div>
+                <label for="email" class="block text-sm font-semibold text-slate-700 mb-1">Votre adresse Email</label>
+                <input type="email" id="email" name="email" required 
+                       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                       title="Veuillez entrer une adresse email valide (ex: contact@domaine.com)"
+                       class="w-full border-slate-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500 p-3 border"
+                       placeholder="exemple@mail.com">
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-semibold text-slate-700 mb-1">Votre projet</label>
+                <textarea id="description" name="description" rows="5" required 
+                          class="w-full border-slate-300 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500 p-3 border" 
+                          placeholder="Expliquez-moi votre besoin (dimensions, matériaux...)"></textarea>
+            </div>
+            <div class="mt-4">
+    <label class="block text-sm font-semibold text-slate-700 mb-2">
+        Photos du projet (optionnel) - <span class="text-xs font-normal text-slate-500 italic">Formats JPG, PNG acceptés</span>
+    </label>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex items-center justify-center w-full">
+            <input type="file" name="photo_1" accept="image/*"
+                   class="block w-full text-sm text-slate-500
+                          file:mr-4 file:py-2 file:px-4
+                          file:rounded-full file:border-0
+                          file:text-sm file:font-semibold
+                          file:bg-orange-50 file:text-orange-700
+                          hover:file:bg-orange-100 cursor-pointer">
+        </div>
+        <div class="flex items-center justify-center w-full">
+            <input type="file" name="photo_2" accept="image/*"
+                   class="block w-full text-sm text-slate-500
+                          file:mr-4 file:py-2 file:px-4
+                          file:rounded-full file:border-0
+                          file:text-sm file:font-semibold
+                          file:bg-orange-50 file:text-orange-700
+                          hover:file:bg-orange-100 cursor-pointer">
+        </div>
+    </div>
+</div>
+
+            <div class="flex items-center p-4 bg-slate-50 rounded-xl border border-slate-100">
+                <input type="checkbox" id="rappel" name="rappel" 
+                       class="h-5 w-5 text-orange-600 border-slate-300 rounded focus:ring-orange-500 cursor-pointer" 
+                       onchange="toggleRappel()">
+                <label for="rappel" class="ml-3 text-sm font-medium text-slate-700 cursor-pointer">
+                    Je souhaite être rappelé par téléphone
+                </label>
+            </div>
+
+            <div id="section-rappel" class="hidden space-y-4 p-5 bg-orange-50 rounded-xl border border-orange-200 transition-all duration-300">
+                <div>
+                    <label for="telephone" class="block text-sm font-semibold text-orange-800 mb-1">Numéro de téléphone</label>
+                    <input type="tel" id="telephone" name="telephone" 
+                           placeholder="06 00 00 00 00" 
+                           pattern="[0-9]{10}"
+                            title="Veuillez entrer un numéro à 10 chiffres (ex: 0612345678)"
+                           class="w-full border-orange-200 rounded-lg shadow-sm focus:ring-orange-500 focus:border-orange-500 p-3 border">
+                </div>
+                <div class="flex items-start space-x-3 text-orange-800">
+                    <span class="text-xl">📅</span>
+                    <p class="text-sm">
+                        <p class="text-xs text-orange-700 mt-1 italic">Format attendu : 10 chiffres sans espaces.</p>
+                        <strong>Disponibilités :</strong><br>
+                        Lundi et mardi matin (9h00 - 11h45).
+                    </p>
+                </div>
+            </div>
+         <button type="submit" 
+        class="btn-gold text-sw-dark w-full font-bold py-4 rounded-xl shadow-lg ">
+              Envoyer ma demande
+         </button>
+           
+        </form>
+    </div>
+</div>
+<script>
+
+function toggleRappel() {
+    const checkbox = document.getElementById('rappel');
+    const section = document.getElementById('section-rappel');
+    if (checkbox.checked) {
+        section.classList.remove('hidden');
+    } else {
+        section.classList.add('hidden');
+    }
+}
+</script>
+</div>
+{% endblock %}
+
+

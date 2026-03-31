@@ -1,0 +1,82 @@
+:root {
+    --sw-dark: #0B1A1E;
+    --sw-gold: #D4AF37;
+    --sw-copper: #AD5D4E;
+    --sw-copper-dark: #8E4B3F;
+    --sw-red: #8B0000;
+    --sw-light: #E5E7EB;
+}
+
+.header-soudure-bg {
+    background-image: url('/static/img/soudure.webp');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.8;
+}
+
+html body h1 {
+    font-size: 1.875rem; 
+    font-weight: 700;   
+    color: #1e293b;      
+    margin-bottom: 2rem; 
+}
+
+html body h2 {
+    font-size: 1.25rem;  
+    font-weight: 700;    
+    color: #334155;      
+    margin-bottom: 1rem; 
+    display: flex;
+    align-items: center;
+    text-decoration: underline;
+    text-decoration-color: var(--sw-copper);
+    text-underline-offset: 4px;
+}
+
+h2.messages-title {
+    font-size: 1.5rem;  
+    margin-top: 3rem;    
+    margin-bottom: 1.5rem; 
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.5rem;
+}
+
+html body h3 {
+    font-size: 0.75rem; 
+    font-weight: 700;    
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #D4AF37;      
+    margin-bottom: 0.5rem;
+}
+
+.btn-gold { 
+    background-color: var(--sw-gold); 
+    color: var(--sw-dark);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-gold:hover {
+   filter: brightness(1.2);
+}
+.gold{
+    color: var(--sw-gold);
+}
+.border-t-sw-copper {
+    border-top-width: 4px;
+    border-top-style: solid;
+    border-top-color: var(--sw-copper);
+}
+
+.bg-sw-copper { 
+    background-color: var(--sw-copper) ; 
+}
+
+.bg-sw-copper:hover {
+    background-color: var(--sw-copper-dark);
+}
+
+.bg-sw-dark{
+    background-color: var(--sw-dark); 
+}
