@@ -68,3 +68,7 @@ def submit_message():
         flash("Une erreur est survenue lors de l'envoi.", "error")
 
     return redirect(url_for('main.index'))
+
+@main_bp.route('/mentions-legales')
+def mentions_legales():
+    return render_template('legal_mention.html')

@@ -16,32 +16,41 @@
 
 <body class="bg-slate-100 flex flex-col min-h-screen">
 
-    <header class="relative py-4">
-        <div class="absolute inset-0 z-0 header-soudure-bg"></div>
-        <div class="absolute inset-0 z-10 bg-black/50"></div> <div class="container mx-auto px-4 flex items-center justify-between relative z-20">
-            <a href="{{ url_for('main.index') }}">
-                <img src="{{ url_for('static', filename='img/SoWelding (2).png') }}" alt="Logo" class="h-16 w-auto">
-            </a>
+   <header class="relative py-4">
+    <div class="absolute inset-0 z-0 header-soudure-bg"></div>
+    <div class="absolute inset-0 z-10 bg-black/50"></div>
+    
+    <div class="container mx-auto px-4 flex items-center justify-between relative z-20">
+        <a href="{{ url_for('main.index') }}">
+            <img src="{{ url_for('static', filename='img/SoWelding (2).png') }}" alt="Logo" class="h-12 md:h-16 w-auto">
+        </a>
 
-            <nav class="hidden md:flex items-center space-x-8 text-lg">
-                <a href="{{ url_for('main.index') }}" 
-                   class="text-white font-medium hover:text-sw-gold transition-colors duration-300 relative group">
-                    Services
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sw-gold transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                
-                <a href="{{ url_for('main.realisations_page') }}" 
-                   class="text-white font-medium hover:text-sw-gold transition-colors duration-300 relative group">
-                    Réalisations
-                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sw-gold transition-all duration-300 group-hover:w-full"></span>
-                </a>
-                
-                <a href="{{ url_for('main.contact') }}" class="btn-gold px-6 py-2 rounded-lg font-bold">
-                    Contact
-                </a>
-            </nav>
-        </div>
-    </header>
+        <button id="burger-btn" class="text-white md:hidden focus:outline-none">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+        </button>
+
+       <nav id="mobile-menu" 
+     class="hidden absolute top-full right-4 w-48 bg-white flex-col items-center space-y-4 py-6 border-sw-gold/20 z-50 md:static md:w-auto md:bg-transparent md:flex md:flex-row md:space-y-0 md:space-x-8 md:py-0 text-lg">
+    
+    <a href="{{ url_for('main.index') }}" 
+       class="text-sw-dark font-medium hover:text-sw-gold transition-colors md:text-white">
+       Services
+    </a>
+    
+    <a href="{{ url_for('main.realisations_page') }}" 
+       class="text-sw-dark font-medium hover:text-sw-gold transition-colors md:text-white">
+       Réalisations
+    </a>
+    
+    <a href="{{ url_for('main.contact') }}" class="btn-gold px-4 py-2 rounded-lg font-bold text-sm">
+        Contact
+    </a>
+</nav>
+            
+    </div>
+</header>
 
     <main class="flex-grow">
 
@@ -63,8 +72,7 @@
 
         {% block content %}{% endblock %}
     </main>
-
-  <footer class="bg-sw-dark text-sw-light py-10">
+<footer class="bg-sw-dark text-sw-light py-10">
     <div class="container mx-auto px-4">
         <div class="flex flex-col items-center justify-center space-y-4">
             
@@ -91,11 +99,22 @@
             </div>
 
             <div class="flex space-x-6 pt-4 text-xs uppercase tracking-tighter text-white">
-                <a href="#" class="hover:text-sw-gold transition-colors">Mentions Légales</a>
+                <!-- Le lien vers tes mentions légales mis à jour ici -->
+                <a href="{{ url_for('main.mentions_legales') }}" class="hover:text-sw-gold transition-colors">Mentions Légales</a>
                 <a href="{{ url_for('main.contact') }}" class="hover:text-sw-gold transition-colors">Contact</a>
             </div>
         </div>
     </div>
 </footer>
+ 
+<script>
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    burgerBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex'); // On alterne entre caché et affiché en flex
+    });
+</script>
 </body>
 </html>

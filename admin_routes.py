@@ -89,3 +89,8 @@ def delete_realisation(id):
     db.session.delete(p)
     db.session.commit()
     return redirect(url_for('admin.admin'))
+
+
+
+
+

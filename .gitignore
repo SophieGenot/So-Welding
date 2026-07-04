@@ -7,9 +7,5 @@ package-lock.json
 
 site.db
 
-static/uploads/*
-
-!static/uploads/.gitkeep
-
 .vscode/
 .DS_Store

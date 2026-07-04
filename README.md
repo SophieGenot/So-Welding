@@ -11,7 +11,7 @@ Fonctionnalités
 Installation
 1. Cloner le projet : `git clone [URL_DU_REPO]`
 2. Créer un environnement virtuel : `python -m venv venv`
-3. Activer le venv : `venv\Scripts\activate` (Windows)
+3. Activer le venv : `venv\Scripts\activate.ps1` (Windows)
 4. Installer les dépendances : `pip install -r requirements.txt`
 5. Configurer le fichier `.env` en vous basant sur `.env.example`.
 
